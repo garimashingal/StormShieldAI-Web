@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card-bg: var(--card-bg);
+  --color-card-border: var(--card-border);
+  --color-accent: var(--accent);
+  --color-muted: var(--muted);
+
+  --color-alert-red: #ef4444;
+  --color-alert-yellow: #facc15;
+  --color-alert-green: #22c55e;
+}
+
+@layer base {
+  :root {
+    /* Light Mode (Coastal Mist) */
+    --background: #f0f9ff;
+    --foreground: #0f172a;
+    --card-bg: rgba(255, 255, 255, 0.7);
+    --card-border: rgba(226, 232, 240, 0.8);
+    --accent: #2563eb;
+    --muted: #64748b;
+  }
+
+  /* Dark Mode (Navy Blue) */
+  .dark {
+    --background: #00122e;
+    --foreground: #ffffff;
+    --card-bg: rgba(0, 30, 70, 0.6);
+    --card-border: rgba(59, 130, 246, 0.2);
+    --accent: #3b82f6;
+    --muted: #94a3b8;
+  }
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: 'Inter', sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Glassmorphism Utilities */
+.glass-panel {
+  background-color: var(--card-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--card-border);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.dark .glass-panel {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Stunning Metrics */
+.metric-value {
+  font-size: 28px;
+  font-weight: 800;
+  color: #22d3ee;
+  /* Electric Cyan */
+  text-shadow: 0 0 10px rgba(34, 211, 238, 0.3);
+}
+
+.dark .metric-value {
+  color: #22d3ee;
+}
+
+.light .metric-value {
+  color: #0369a1;
+  text-shadow: none;
+}
+
+.metric-label {
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* Animations */
+@keyframes pulse-live {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  50% {
+    transform: scale(1.1);
+    opacity: 0.7;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.live-badge {
+  animation: pulse-live 2s infinite ease-in-out;
+}
+
+/* Hide scrollbar for clean UI */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--card-border);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
+}

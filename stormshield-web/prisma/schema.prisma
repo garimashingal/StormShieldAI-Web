@@ -1,0 +1,42 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model FloodZone {
+  id              Int     @id @default(autoincrement())
+  fema_id         String? @unique
+  zone_code       String?
+  risk_level      String?
+  properties_json String?
+  geometry_json   String?
+
+  @@index([zone_code])
+  @@map("flood_zones")
+}
+
+model Subscriber {
+  id            Int      @id @default(autoincrement())
+  phone_number  String   @unique
+  subscribed_at DateTime @default(now())
+
+  @@map("subscribers")
+}
+
+model GeneratedAlert {
+  id                      Int      @id @default(autoincrement())
+  level                   String   // GREEN, YELLOW, RED
+  predicted_level_ft      Float
+  rate_of_rise_ft_per_15m Float
+  alert_text              String
+  generated_at            DateTime @default(now())
+
+  @@map("generated_alerts")
+}
